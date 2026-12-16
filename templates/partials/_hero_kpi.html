@@ -1,0 +1,62 @@
+<section class="page-section">
+  <div class="section-header">
+    <div>
+      <h1>永續儀表板</h1>
+      <p class="section-sub">即時量化您的飲食碳足跡與惜食行動（對應 SDG 2 · 3 · 12 · 13）</p>
+    </div>
+    <div class="hero-date" id="heroCurrentTime"></div>
+  </div>
+
+  <div class="kpi-grid">
+    <article class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-label">今日飲食碳排</span>
+        <span class="sdg-mini">SDG 13</span>
+      </div>
+      <div class="kpi-value">
+        <span id="kpiTodayCo2e">0.000</span>
+        <small>/ {{ daily_budget }} kg</small>
+      </div>
+      <div class="mini-progress">
+        <div class="mini-progress-fill" id="kpiBudgetBar"></div>
+      </div>
+      <span class="kpi-sub" id="kpiBudgetHint">今日碳預算充裕</span>
+    </article>
+
+    <article class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-label">已種成永續樹木</span>
+        <span class="sdg-mini">SDG 13</span>
+      </div>
+      <div class="kpi-value">
+        <span id="kpiTreesGrown">0</span>
+        <small>棵樹</small>
+      </div>
+      <span class="kpi-sub">稱號：<strong id="kpiRankTitle">惜食新手</strong>（累計 <span id="kpiEcoPoints">0</span> 點）</span>
+    </article>
+
+    <article class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-label">惜食拯救餐次</span>
+        <span class="sdg-mini">SDG 2</span>
+      </div>
+      <div class="kpi-value">
+        <span id="kpiRescueCount">0</span>
+        <small>次</small>
+      </div>
+      <span class="kpi-sub">三餐紀錄 <strong id="kpiLogCount">0</strong> 筆（SDG 12）</span>
+    </article>
+
+    <article class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-label">等效減少開車</span>
+        <span class="sdg-mini">SDG 13</span>
+      </div>
+      <div class="kpi-value">
+        <span id="kpiCarKmSaved">0.0</span>
+        <small>km</small>
+      </div>
+      <span class="kpi-sub">相當於 <strong id="kpiTreeDays">0.0</strong> 棵樹單日吸碳量</span>
+    </article>
+  </div>
+</section>

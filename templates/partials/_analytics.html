@@ -1,0 +1,67 @@
+<div class="grid-12">
+  <!-- 實用化循環種樹系統（清楚說明每滿 100 點種成一棵樹與任務來源） -->
+  <article class="card col-12">
+    <div class="forest-layout">
+      <div class="tree-visual">
+        <svg id="sproutSvg" viewBox="0 0 140 140" width="112" height="112" aria-label="小樹苗成長圖示">
+          <ellipse cx="70" cy="124" rx="44" ry="9" fill="#e5e0dc" />
+          <path id="stem" d="M70 122 Q70 95 70 72" stroke="#5d4037" stroke-width="5" fill="none" stroke-linecap="round" />
+          <g id="foliage"></g>
+        </svg>
+        <div class="forest-count-badge">
+          已成林 <strong id="forestTreesCount">0</strong> 棵
+        </div>
+      </div>
+
+      <div class="tree-stats">
+        <div class="tree-stage-row">
+          <div>
+            <strong>永續森林培育 · <span id="stageLabel">剛播下種子</span></strong>
+            <span class="pill-subtle" id="forestRankBadge" style="margin-left:6px;">惜食新手</span>
+          </div>
+          <span class="muted-text">
+            本棵進度 <strong id="currentTreePoints">0</strong> / 100（再 <strong id="remainingForNext">100</strong> 點種成下一棵）
+          </span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBar"></div>
+        </div>
+        <div class="tree-milestones">
+          <span>每累積 100 點成長值 = 正式種成 1 棵樹，自動進入下一棵培育</span>
+          <span>總累計 <strong id="ecoPoints">0</strong> 點</span>
+        </div>
+
+        <!-- 任務清單：清楚交代成長值來源與今日達成狀態 -->
+        <div class="forest-tasks" id="forestTasks"></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 五類別雷達圖 -->
+  <article class="card col-6">
+    <div class="section-header compact">
+      <div>
+        <h2>五類別碳排分布</h2>
+        <p class="section-sub">SDG 3 均衡飲食 × SDG 12 消費結構</p>
+      </div>
+      <span class="pill-subtle" id="sdg3BalanceChip">均衡度 0/100</span>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="radarChart"></canvas>
+    </div>
+  </article>
+
+  <!-- 7 日碳排趨勢圖 -->
+  <article class="card col-6">
+    <div class="section-header compact">
+      <div>
+        <h2>近 7 日碳排趨勢</h2>
+        <p class="section-sub">SDG 13 建議每日上限 {{ daily_budget }} kg CO₂e</p>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="trendChart"></canvas>
+    </div>
+  </article>
+</div>

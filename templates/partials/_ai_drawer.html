@@ -1,0 +1,51 @@
+<!-- 右下角極簡 AI 顧問按鈕 -->
+<button type="button" class="ai-fab" id="aiFabBtn" aria-label="開啟 AI 低碳惜食顧問">
+  <span>AI 顧問</span>
+</button>
+
+<!-- AI 顧問對話視窗 -->
+<aside class="ai-drawer" id="aiDrawer" aria-hidden="true">
+  <div class="ai-drawer-head">
+    <div>
+      <strong>AI 低碳飲食顧問</strong>
+      <div class="ai-engine-label" id="aiEngineLabel">智慧問答準備就緒</div>
+    </div>
+    <button type="button" class="ai-close-btn" id="aiCloseBtn" aria-label="關閉">✕</button>
+  </div>
+
+  <!-- 多元快捷提問（橫向滑動，涵蓋試算、即時庫存、沙鹿門市、外食、健身、紀錄分析） -->
+  <div class="ai-quick-chips" id="aiQuickChips">
+    <button type="button" class="ai-chip" data-q="現在同學回報哪些超商有打折便當？">即時有貨情報</button>
+    <button type="button" class="ai-chip" data-q="吃 150g 牛肉配 150g 白飯碳排多少？">幫我試算克數</button>
+    <button type="button" class="ai-chip" data-q="分析我今天的飲食紀錄和碳排狀態">分析我的紀錄</button>
+    <button type="button" class="ai-chip" data-q="健身高蛋白又低碳怎麼吃？">健身低碳菜單</button>
+    <button type="button" class="ai-chip" data-q="吃火鍋或便當怎麼點比較低碳？">外食減碳技巧</button>
+    <button type="button" class="ai-chip" data-q="光華路和北勢東路有哪些超商？">查沙鹿超商</button>
+    <button type="button" class="ai-chip" data-q="哪些食材碳排最高與最低？">碳排排行榜</button>
+    <button type="button" class="ai-chip" data-q="樹苗怎麼種成大樹？為什麼中碳不加分？">種樹加分規則</button>
+  </div>
+
+  <div class="ai-messages" id="aiMessages">
+    <div class="ai-msg ai-msg-bot">
+      <div class="ai-bubble">
+        您好！您可以自由問我任何問題，例如：
+        • 即時試算（如「200g 雞肉配 150g 地瓜碳排多少？」）
+        • 食材比較、外食點餐（火鍋／牛肉麵／手搖飲／滷味）
+        • 沙鹿各路超商查詢、同學最新回報的即期品庫存
+        • 健身／素食／月底省錢菜單，或分析您今天的飲食紀錄！
+      </div>
+    </div>
+  </div>
+
+  <form class="ai-form" id="aiForm">
+    <input
+      type="text"
+      id="aiInput"
+      class="input-field"
+      placeholder="自由提問：如 150g 豬肉碳排多少、火鍋怎麼點..."
+      maxlength="300"
+      required
+    />
+    <button type="submit" class="btn btn-primary btn-sm" id="aiSendBtn">送出</button>
+  </form>
+</aside>

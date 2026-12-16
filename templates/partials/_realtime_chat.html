@@ -1,0 +1,94 @@
+<section class="page-section">
+  <div class="section-header">
+    <div>
+      <h1>超商即期品即時回報板</h1>
+      <p class="section-sub">先看哪間店架上還有貨再出門！支援「確認還有」、「標記售完」與刪除自己發佈的情報。</p>
+    </div>
+  </div>
+
+  <div class="chat-split">
+    <!-- 左側：可篩選的即期品現場情報列表 -->
+    <article class="card chat-feed-card">
+      <div class="feed-filter-bar">
+        <select id="feedCategoryFilter" class="input-field input-sm" aria-label="篩選品項分類">
+          <option value="全部">全部品項</option>
+          <option value="便當／主食">便當／主食</option>
+          <option value="飯糰／三明治">飯糰／三明治</option>
+          <option value="麵包／甜點">麵包／甜點</option>
+          <option value="沙拉／蔬果">沙拉／蔬果</option>
+          <option value="飲品／其他">飲品／其他</option>
+        </select>
+
+        <label class="toggle-inline">
+          <input type="checkbox" id="feedAvailableOnly" checked />
+          <span>只看尚有庫存</span>
+        </label>
+      </div>
+
+      <div class="chat-feed" id="chatFeed" aria-live="polite">
+        <p class="muted-text">正在載入即時情報...</p>
+      </div>
+    </article>
+
+    <!-- 右側：結構化回報表單 -->
+    <article class="card chat-compose-card">
+      <h2>回報架上即期品</h2>
+      <p class="section-sub" style="margin-bottom: 14px;">每發佈一則實況情報可獲得 +10 樹苗成長值，自己發的可隨時刪除。</p>
+
+      <form class="chat-form" id="chatForm">
+        <label class="field-group">
+          <span>超商門市</span>
+          <select id="chatSpotSelect" class="input-field" aria-label="選擇回報門市"></select>
+        </label>
+
+        <div class="form-two-col">
+          <label class="field-group">
+            <span>品項分類</span>
+            <select id="chatCategorySelect" class="input-field" aria-label="選擇品項分類">
+              <option value="便當／主食">便當／主食</option>
+              <option value="飯糰／三明治">飯糰／三明治</option>
+              <option value="麵包／甜點">麵包／甜點</option>
+              <option value="沙拉／蔬果">沙拉／蔬果</option>
+              <option value="飲品／其他">飲品／其他</option>
+            </select>
+          </label>
+
+          <label class="field-group">
+            <span>現場數量</span>
+            <select id="chatStockSelect" class="input-field" aria-label="選擇現場數量">
+              <option value="大量">大量（5個以上）</option>
+              <option value="少量" selected>少量（2–4個）</option>
+              <option value="快沒了">快沒了（剩1個）</option>
+              <option value="已售完">已售完</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field-group">
+          <span>回報者身份（與目前登入帳號綁定）</span>
+          <input
+            type="text"
+            id="chatNickname"
+            class="input-field input-readonly"
+            value="尚未登入"
+            readonly
+          />
+        </label>
+
+        <label class="field-group">
+          <span>現場品項說明</span>
+          <textarea
+            id="chatMessageInput"
+            class="input-field textarea-field"
+            rows="3"
+            placeholder="例：北勢東路 7-11 冷藏櫃還有 3 個 65 折咖哩飯跟 2 個飯糰"
+            maxlength="300"
+            required
+          ></textarea>
+        </label>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">發佈即期情報（+10 成長值）</button>
+      </form>
+    </article>
+  </div>
+</section>

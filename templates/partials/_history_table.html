@@ -1,0 +1,36 @@
+<article class="card">
+  <div class="section-header compact">
+    <div>
+      <h2>歷史飲食紀錄</h2>
+      <p class="section-sub">總計 <strong id="historyTotalCo2e">0.000</strong> kg CO₂e</p>
+    </div>
+    <div class="history-controls">
+      <select id="historyMealFilter" class="input-field input-sm" aria-label="篩選餐別">
+        <option value="全部">全部餐別</option>
+        <option value="早餐">早餐</option>
+        <option value="午餐">午餐</option>
+        <option value="晚餐">晚餐</option>
+        <option value="點心／宵夜">點心／宵夜</option>
+      </select>
+      <button type="button" class="btn btn-ghost btn-sm" id="btnExportCsv">匯出 CSV</button>
+      <button type="button" class="btn btn-danger-ghost btn-sm" id="btnClearLogs">清空全部</button>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>時間</th>
+          <th>餐別</th>
+          <th>食材明細</th>
+          <th>碳排 (kg CO₂e)</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="mealLogsBody">
+        <tr><td colspan="5" class="muted-text">尚無三餐紀錄。</td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>

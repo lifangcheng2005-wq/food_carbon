@@ -1,0 +1,66 @@
+<!-- 強制進入小視窗：輸入暱稱＋密碼才能使用系統 -->
+<div id="authModalOverlay" class="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>食碳地圖 · 沙鹿永續飲食</span>
+    </div>
+
+    <h2 id="authModalTitle">輸入暱稱與密碼開始使用</h2>
+    <p class="auth-desc">
+      每位使用者擁有完全獨立的飲食紀錄與樹苗空間，彼此看不到對方個資。<br />
+      若「暱稱＋密碼」相同將自動載入您原本的紀錄；密碼不同則建立全新用戶。
+    </p>
+
+    <form id="authForm" class="auth-form">
+      <label class="field-group">
+        <span>暱稱</span>
+        <input
+          type="text"
+          id="authNickname"
+          class="input-field"
+          placeholder="例如：小綠、Karen"
+          maxlength="24"
+          autocomplete="username"
+          required
+        />
+      </label>
+
+      <label class="field-group">
+        <span>個人密碼（用來區分相同暱稱）</span>
+        <div class="password-input-wrap">
+          <input
+            type="password"
+            id="authPassword"
+            class="input-field password-field"
+            placeholder="請輸入至少 4 碼密碼"
+            minlength="4"
+            maxlength="64"
+            autocomplete="current-password"
+            required
+          />
+          <button
+            type="button"
+            id="toggleAuthPassword"
+            class="password-toggle-btn"
+            aria-label="顯示密碼"
+            aria-pressed="false"
+          >
+            顯示
+          </button>
+        </div>
+      </label>
+
+      <label class="toggle-inline auth-remember">
+        <input type="checkbox" id="authRemember" />
+        <span>重新整理時保持本次登入</span>
+      </label>
+
+      <div id="authErrorMsg" class="auth-error" style="display:none;"></div>
+
+      <button type="submit" class="btn btn-primary auth-submit" id="authSubmitBtn">
+        進入使用
+      </button>
+    </form>
+  </div>
+</div>

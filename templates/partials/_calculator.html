@@ -1,0 +1,70 @@
+<article class="card">
+  <div class="section-header compact">
+    <div>
+      <h1>三餐碳排計算</h1>
+      <p class="section-sub">輸入克數（預設 0g）即時試算；僅低碳餐（≤ 0.8 kg CO₂e）可獲得 +15 樹苗成長值，中／高碳餐點不加分。</p>
+    </div>
+    <div class="preview-pill">
+      <span>預估</span>
+      <strong id="livePreviewCo2e">0.000</strong>
+      <span>kg CO₂e</span>
+      <span class="carbon-level level-low" id="livePreviewLevel">尚未選取</span>
+    </div>
+  </div>
+
+  <div class="calc-layout">
+    <!-- 左側：餐別、搜尋、分類與食材列表 -->
+    <div class="calc-left">
+      <div class="meal-meta">
+        <select id="mealType" class="input-field" aria-label="選擇餐別">
+          <option value="早餐">早餐</option>
+          <option value="午餐" selected>午餐</option>
+          <option value="晚餐">晚餐</option>
+          <option value="點心／宵夜">點心／宵夜</option>
+        </select>
+        <input type="datetime-local" id="mealDateTime" class="input-field" aria-label="用餐時間" />
+        <input type="search" id="foodSearchInput" class="input-field" placeholder="搜尋食材（例：牛肉、豆腐）" />
+      </div>
+
+      <div class="cat-bar" id="categoryTabs">
+        <button type="button" class="pill-btn btn-cat active" data-cat="全部">全部</button>
+        <button type="button" class="pill-btn btn-cat" data-cat="肉類">肉類</button>
+        <button type="button" class="pill-btn btn-cat" data-cat="主食">主食</button>
+        <button type="button" class="pill-btn btn-cat" data-cat="蔬果">蔬果</button>
+        <button type="button" class="pill-btn btn-cat" data-cat="乳製品">乳製品</button>
+        <button type="button" class="pill-btn btn-cat" data-cat="豆蛋類">豆蛋類</button>
+      </div>
+
+      <div class="food-scroll" id="foodList">載入食材中...</div>
+
+      <div class="calc-actions">
+        <button type="button" class="btn btn-primary" id="btnCalc">計算並儲存紀錄</button>
+        <button type="button" class="btn btn-ghost" id="btnReset">清空勾選與克數</button>
+      </div>
+    </div>
+
+    <!-- 右側：簡約計算結果與建議 -->
+    <div class="calc-right">
+      <div class="result-card" id="calcSummary">
+        <div class="result-label">本次儲存碳排</div>
+        <div class="result-value">
+          <span id="totalCo2e">0.000</span>
+          <small>kg CO₂e</small>
+        </div>
+        <p class="result-equiv" id="calcEquivHint">輸入克數即可即時試算碳足跡</p>
+
+        <div class="divider"></div>
+        <div class="result-label">減碳與均衡建議</div>
+        <ul class="suggestion-list" id="suggestionList">
+          <li>輸入克數並點擊「計算並儲存紀錄」查看個人化建議。</li>
+        </ul>
+      </div>
+
+      <div class="guide-minimal">
+        <span><i class="dot dot-green"></i>低碳 ≤ 0.8</span>
+        <span><i class="dot dot-amber"></i>中碳 0.8–1.8</span>
+        <span><i class="dot dot-red"></i>高碳 ＞ 1.8 kg</span>
+      </div>
+    </div>
+  </div>
+</article>

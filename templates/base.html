@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}食碳地圖｜靜宜與沙鹿永續飲食平台{% endblock %}</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Chart.js & Socket.IO Client -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js" crossorigin="anonymous"></script>
+
+  <!-- 模組化 CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/variables.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}" />
+
+  <!-- 全域設定（由 Flask 注入） -->
+  <script>
+    window.APP_CONFIG = {
+      googleMapsApiKey: {{ google_maps_api_key | tojson }},
+      campusCenter: {{ campus_center | tojson }},
+      dailyBudget: {{ daily_budget | tojson }},
+      dbMode: {{ db_mode | tojson }},
+      nosqlMode: {{ nosql_mode | tojson }},
+      currentUser: {{ current_user | tojson }}
+    };
+  </script>
+</head>
+<body>
+  {% include 'partials/_navbar.html' %}
+
+  <main class="page-wrapper">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>食碳地圖 · 台中市沙鹿區（SDG 2 · 3 · 12 · 13）</span>
+      <span class="footer-meta">減碳追蹤小組 · 永續飲食與惜食生活平台</span>
+    </div>
+  </footer>
+
+  <!-- 強制登入小視窗（未輸入暱稱與密碼前遮蔽主畫面） -->
+  {% include 'partials/_auth_modal.html' %}
+
+  <!-- Toast 輕提示容器 -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- 浮動 AI 減碳顧問 -->
+  {% include 'partials/_ai_drawer.html' %}
+
+  <!-- 模組化 JS -->
+  <script src="{{ url_for('static', filename='js/utils.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/map.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/calculator.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/realtime.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/ai_chat.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

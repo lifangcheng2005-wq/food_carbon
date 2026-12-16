@@ -1,0 +1,59 @@
+<section class="page-section">
+  <div class="section-header">
+    <div>
+      <h1>沙鹿全區超商惜食地圖</h1>
+      <p class="section-sub">完整收錄沙鹿區 7-ELEVEN i珍食（65折）＆ 全家友善食光（7折），共 <strong id="spotCountLabel">46</strong> 間門市</p>
+    </div>
+  </div>
+
+  <!-- 簡約篩選工具列：品牌＋分區＋搜尋 -->
+  <div class="toolbar">
+    <div class="segmented-group">
+      <button type="button" class="seg-btn btn-filter active" data-type="全部">全部</button>
+      <button type="button" class="seg-btn btn-filter" data-type="i珍食">7-11 i珍食</button>
+      <button type="button" class="seg-btn btn-filter" data-type="友善食光">全家友善食光</button>
+    </div>
+
+    <div class="toolbar-right">
+      <select id="spotAreaFilter" class="input-field input-sm" aria-label="依沙鹿分區篩選">
+        <option value="全部">全沙鹿區</option>
+        <option value="靜宜・北勢">靜宜・北勢商圈</option>
+        <option value="鎮南・屏西">鎮南・正英區</option>
+        <option value="向上・屏西">向上・屏西區</option>
+        <option value="光華・家樂福">光華・成功東街區</option>
+        <option value="中山・鹿寮">中山・鹿寮區</option>
+        <option value="沙田・車站">沙田・興安車站區</option>
+        <option value="清泉・中清">清泉・中清區</option>
+        <option value="沙鹿其他">沙鹿其他路段</option>
+      </select>
+      <input
+        type="search"
+        id="spotSearchInput"
+        class="input-field input-sm"
+        placeholder="搜尋門市或路名..."
+        style="width: 165px;"
+      />
+      <button type="button" class="btn btn-ghost btn-sm" id="btnCenterCampus">全沙鹿總覽</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="btnRefreshPlaces" style="display:none;">Places 搜尋</button>
+    </div>
+  </div>
+
+  <!-- 左右雙欄：Google Maps 與門市清單並排 -->
+  <div class="map-split">
+    <div class="map-column">
+      <div id="googleMapCanvas" class="google-map-box" aria-label="Google Maps 沙鹿區惜食地圖"></div>
+      <div class="map-footer-bar">
+        <div class="legend">
+          <span><i class="dot dot-orange"></i>7-11 i珍食（10:00-17:00 / 20:00-03:00）</span>
+          <span><i class="dot dot-green"></i>全家友善食光（17:00-24:00）</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="spot-column">
+      <div class="spot-list" id="spotList">
+        <p class="muted-text">正在載入沙鹿全區超商據點...</p>
+      </div>
+    </div>
+  </div>
+</section>

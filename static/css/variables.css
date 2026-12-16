@@ -1,0 +1,45 @@
+/* 極簡設計系統變數 */
+:root {
+  --bg: #f7f9f7;
+  --surface: #ffffff;
+  --surface-subtle: #f3f6f4;
+
+  --primary: #1f6f3d;
+  --primary-hover: #175730;
+  --primary-soft: #ecf5ef;
+
+  --accent: #d97706;
+  --accent-soft: #fef6e7;
+
+  --text: #18201b;
+  --text-secondary: #4a5950;
+  --muted: #718077;
+  --border: #e5ece7;
+  --border-strong: #d2ddd5;
+
+  /* 碳排等級色（柔和版） */
+  --level-low-bg: #e8f5ec;
+  --level-low-text: #1b6535;
+  --level-mid-bg: #fef4e0;
+  --level-mid-text: #9a5b0c;
+  --level-high-bg: #fdecec;
+  --level-high-text: #b42318;
+
+  /* SDG 細緻識別色 */
+  --sdg-2: #d49a2a;
+  --sdg-3: #3e8e35;
+  --sdg-12: #b47f24;
+  --sdg-13: #2f6e3a;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --shadow-xs: 0 1px 2px rgba(20, 35, 25, 0.04);
+  --shadow-sm: 0 4px 16px rgba(20, 35, 25, 0.05);
+  --shadow-lg: 0 16px 36px rgba(15, 30, 20, 0.12);
+
+  --font-sans: "Noto Sans TC", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --ease: 0.16s ease;
+}

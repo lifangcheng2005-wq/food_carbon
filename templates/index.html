@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <!-- 第一眼可見：極簡每日一則永續建議（每次進入或刷新自動輪換） -->
+  <div class="tip-strip top-tip-strip">
+    <div class="tip-strip-body">
+      <span class="pill-accent" id="dailyTipSdg">今日建議</span>
+      <strong id="dailyTipTitle">載入每日建議中...</strong>
+      <span class="tip-strip-detail" id="dailyTipDetail"></span>
+      <span class="sr-only" id="dailyTipAction"></span>
+    </div>
+  </div>
+
+  <!-- 分頁 1：Google Maps 惜食地圖 -->
+  <section id="panel-map" class="tab-panel active" role="tabpanel">
+    {% include 'partials/_map_panel.html' %}
+  </section>
+
+  <!-- 分頁 2：三餐碳排計算與歷史紀錄 -->
+  <section id="panel-calc" class="tab-panel" role="tabpanel">
+    <div class="stack-lg">
+      {% include 'partials/_calculator.html' %}
+      {% include 'partials/_history_table.html' %}
+    </div>
+  </section>
+
+  <!-- 分頁 3：超商即期品即時庫存回報板（WebSocket） -->
+  <section id="panel-chat" class="tab-panel" role="tabpanel">
+    {% include 'partials/_realtime_chat.html' %}
+  </section>
+
+  <!-- 分頁 4：永續儀表板（KPI、永續森林種樹系統、雙圖表） -->
+  <section id="panel-sdg" class="tab-panel" role="tabpanel">
+    <div class="stack-lg">
+      {% include 'partials/_hero_kpi.html' %}
+      {% include 'partials/_analytics.html' %}
+    </div>
+  </section>
+{% endblock %}

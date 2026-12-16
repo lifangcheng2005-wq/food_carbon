@@ -1,0 +1,54 @@
+<header class="top-navbar">
+  <div class="navbar-inner">
+    <a href="#panel-map" class="brand" id="brandHomeLink">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-title">食碳地圖</span>
+      <span class="brand-sub">沙鹿全區</span>
+    </a>
+
+    <!-- 全部主要導覽選單集中於頂部 -->
+    <nav class="top-nav" role="tablist" aria-label="主導覽選單">
+      <button type="button" class="nav-link active" role="tab" aria-selected="true" data-tab="panel-map">
+        惜食地圖
+      </button>
+      <button type="button" class="nav-link" role="tab" aria-selected="false" data-tab="panel-calc">
+        碳排計算
+      </button>
+      <button type="button" class="nav-link" role="tab" aria-selected="false" data-tab="panel-chat">
+        即時情報
+      </button>
+      <button type="button" class="nav-link" role="tab" aria-selected="false" data-tab="panel-sdg">
+        永續儀表板
+      </button>
+    </nav>
+
+    <div class="navbar-actions">
+      <span class="online-indicator" title="WebSocket 即時在線人數">
+        <i class="pulse-dot"></i>
+        <span id="onlineCount">1</span>
+      </span>
+
+      <button type="button" class="btn btn-checkin" id="btnRescue" disabled>
+        今日惜食打卡 +25
+      </button>
+
+      <!-- 當前使用者選單（切換用戶／永久刪除帳號） -->
+      <div class="user-menu-wrap" id="userMenuWrap" style="display:none;">
+        <button type="button" class="user-pill-btn" id="userMenuBtn" aria-expanded="false">
+          <span class="user-avatar" id="navUserAvatar">U</span>
+          <span id="navUserNickname">使用者</span>
+          <span class="caret">▾</span>
+        </button>
+
+        <div class="user-dropdown" id="userDropdown">
+          <div class="user-dropdown-info">
+            <div class="muted-text" style="font-size:0.72rem;">目前登入身份</div>
+            <strong id="dropdownUserNickname">使用者</strong>
+          </div>
+          <button type="button" class="dropdown-item" id="btnSwitchUser">切換用戶 / 登出</button>
+          <button type="button" class="dropdown-item danger" id="btnDeleteAccount">永久刪除此用戶帳號</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,14 @@
+# 核心 Web 框架與 WebSocket（ch4, ch5）
+flask>=3.0.0
+flask-socketio>=5.3.6
+simple-websocket>=1.0.0
+gunicorn>=21.2.0
+
+# 資料庫整合（SQLite 內建；PostgreSQL / MongoDB 選配，ch6）
+psycopg2-binary>=2.9.9
+pymongo>=4.6.0
+
+# AI 聊天機器人與 RAG（Ollama / LangChain 選配，ch7, ch8）
+requests>=2.31.0
+langchain>=0.3.0
+langchain-ollama>=0.2.0
