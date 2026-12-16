@@ -1,11 +1,51 @@
 /**
- * 集中管理所有後端 RESTful API 呼叫與錯誤處理（含多用戶認證 API）
+ * 集中管理所有後端 RESTful API 呼叫（自動附加分頁獨立的 X-Auth-Token 並停用快取）
  */
 window.EcoApi = (() => {
+  const SESSION_TOKEN_KEY = "eco_tab_auth_token";
+  let authToken = null;
+
+  function setAuthToken(token, rememberInTab = false) {
+    authToken = token || null;
+    try {
+      if (token && rememberInTab) {
+        sessionStorage.setItem(SESSION_TOKEN_KEY, token);
+      } else {
+        sessionStorage.removeItem(SESSION_TOKEN_KEY);
+      }
+    } catch {
+      // 忽略無痕模式限制
+    }
+  }
+
+  function restoreTabToken() {
+    try {
+      const saved = sessionStorage.getItem(SESSION_TOKEN_KEY);
+      if (saved) {
+        authToken = saved;
+        return saved;
+      }
+    } catch {
+      // 忽略
+    }
+    return null;
+  }
+
+  function getAuthToken() {
+    return authToken;
+  }
+
   async function requestJson(url, options = {}) {
+    const headers = new Headers(options.headers || {});
+    if (authToken) {
+      headers.set("X-Auth-Token", authToken);
+    }
+
     const res = await fetch(url, {
       credentials: "same-origin",
+      cache: "no-store",
       ...options,
+      headers,
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
@@ -17,6 +57,10 @@ window.EcoApi = (() => {
   }
 
   return {
+    setAuthToken,
+    restoreTabToken,
+    getAuthToken,
+
     // 認證與帳號管理
     authMe: () => requestJson("/api/auth/me"),
     authEnter: (payload) =>

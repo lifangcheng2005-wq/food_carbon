@@ -5,7 +5,7 @@ window.EcoApp = (() => {
   const { showToast } = window.EcoUtils;
   const TIP_INDEX_KEY = "eco_last_tip_index";
   let lastKnownDate = new Date().toLocaleDateString("en-CA");
-  let currentUser = window.APP_CONFIG?.currentUser || null;
+  let currentUser = null;
 
   function updateClockAndDateRollover() {
     const now = new Date();
@@ -93,8 +93,10 @@ window.EcoApp = (() => {
       if (navNick) navNick.textContent = user.nickname;
       if (dropNick) dropNick.textContent = user.nickname;
       if (navAvatar) navAvatar.textContent = (user.nickname || "U").slice(0, 1).toUpperCase();
+      updateRescueButtonState(Boolean(user.rescuedToday));
       hideAuthModal();
     } else {
+      window.EcoApi.setAuthToken(null, false);
       if (menuWrap) menuWrap.style.display = "none";
       updateRescueButtonState(false);
       // 切換或登出時清空畫面上的舊資料，確保絕不殘留前一位用戶紀錄
@@ -219,6 +221,7 @@ window.EcoApp = (() => {
 
       try {
         const res = await window.EcoApi.authEnter({ nickname, password, remember });
+        window.EcoApi.setAuthToken(res.token, remember);
         applyLoggedInUserUI(res.user);
         await syncStateFromDB();
         if (res.isNew) {
@@ -323,12 +326,22 @@ window.EcoApp = (() => {
       window.EcoCalculator.init(syncStateFromDB),
     ]);
 
-    if (currentUser) {
-      applyLoggedInUserUI(currentUser);
-      await syncStateFromDB();
-    } else {
-      applyLoggedInUserUI(null);
+    // 每個分頁獨立驗證 sessionStorage token（有勾選「重新整理保持登入」才會自動恢復該分頁身份）
+    const savedTabToken = window.EcoApi.restoreTabToken();
+    if (savedTabToken) {
+      try {
+        const me = await window.EcoApi.authMe();
+        if (me.authenticated && me.user) {
+          applyLoggedInUserUI(me.user);
+          await syncStateFromDB();
+          return;
+        }
+      } catch {
+        // token 失效則回到登入視窗
+      }
+      window.EcoApi.setAuthToken(null, false);
     }
+    applyLoggedInUserUI(null);
   });
 
   return {

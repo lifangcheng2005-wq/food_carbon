@@ -1,14 +1,16 @@
 """多用戶隔離三餐紀錄（meal_logs）與個人減碳狀態操作"""
 
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 import json
 from typing import Any, Dict, List, Tuple
 from models.db import get_db_connection, get_placeholder, is_postgres
 from models.user_model import get_user_by_id
 
+TW_TZ = timezone(timedelta(hours=8))
+
 
 def _today_str() -> str:
-    return datetime.now().strftime("%Y-%m-%d")
+    return datetime.now(TW_TZ).strftime("%Y-%m-%d")
 
 
 def get_user_stats(user_id: int) -> Dict[str, Any]:

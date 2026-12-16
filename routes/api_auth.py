@@ -1,6 +1,8 @@
-"""多用戶認證與帳號管理 API（暱稱＋密碼辨識、自動建立新用戶、登出、徹底刪除帳號）"""
+"""多用戶認證與帳號管理 API（每個瀏覽器分頁獨立 X-Auth-Token 驗證，避免同瀏覽器多分頁 Cookie 互相覆蓋）"""
 
 from flask import Blueprint, jsonify, request, session
+from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
+from config import Config
 from extensions import socketio
 from models.chat_model import delete_messages_by_author
 from models.user_model import (
@@ -10,9 +12,37 @@ from models.user_model import (
 )
 
 api_auth_bp = Blueprint("api_auth", __name__, url_prefix="/api/auth")
+_TOKEN_MAX_AGE = 60 * 60 * 24 * 7  # 7 天
+
+
+def _get_serializer() -> URLSafeTimedSerializer:
+    return URLSafeTimedSerializer(Config.SECRET_KEY, salt="eco-food-auth-v1")
+
+
+def create_auth_token(user_id: int) -> str:
+    return _get_serializer().dumps({"uid": int(user_id)})
+
+
+def parse_auth_token(token: str):
+    if not token:
+        return None
+    try:
+        data = _get_serializer().loads(token, max_age=_TOKEN_MAX_AGE)
+        uid = data.get("uid")
+        return int(uid) if uid is not None else None
+    except (BadSignature, SignatureExpired, TypeError, ValueError):
+        return None
 
 
 def get_current_user():
+    """優先讀取各分頁獨立的 X-Auth-Token；若無表頭再相容讀取 Flask session"""
+    token = (request.headers.get("X-Auth-Token") or "").strip()
+    if token:
+        uid = parse_auth_token(token)
+        if not uid:
+            return None
+        return get_user_by_id(uid)
+
     user_id = session.get("user_id")
     if not user_id:
         return None
@@ -23,6 +53,16 @@ def get_current_user():
     return user
 
 
+def _public_user(user: dict) -> dict:
+    return {
+        "id": user["id"],
+        "nickname": user["nickname"],
+        "authorId": f"user_{user['id']}",
+        "rescuedToday": bool(user.get("rescued_today", False)),
+        "createdAt": user["created_at"],
+    }
+
+
 @api_auth_bp.route("/me", methods=["GET"])
 def api_auth_me():
     user = get_current_user()
@@ -30,12 +70,7 @@ def api_auth_me():
         return jsonify({"authenticated": False, "user": None})
     return jsonify({
         "authenticated": True,
-        "user": {
-            "id": user["id"],
-            "nickname": user["nickname"],
-            "authorId": f"user_{user['id']}",
-            "createdAt": user["created_at"],
-        },
+        "user": _public_user(user),
     })
 
 
@@ -53,6 +88,9 @@ def api_auth_enter():
         return jsonify({"error": "密碼長度需介於 4～64 字元，用來分辨不同使用者"}), 400
 
     user, is_new = find_or_create_user(nickname, password)
+    token = create_auth_token(user["id"])
+
+    # 同時保留 session 相容性（前端一律以分頁獨立的 X-Auth-Token 為主，避免多分頁衝突）
     session.clear()
     session["user_id"] = user["id"]
     session["remember_login"] = remember
@@ -60,12 +98,8 @@ def api_auth_enter():
     return jsonify({
         "ok": True,
         "isNew": is_new,
-        "user": {
-            "id": user["id"],
-            "nickname": user["nickname"],
-            "authorId": f"user_{user['id']}",
-            "createdAt": user["created_at"],
-        },
+        "token": token,
+        "user": _public_user(user),
     })
 
 

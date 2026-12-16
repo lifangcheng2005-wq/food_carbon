@@ -1,13 +1,15 @@
 """多用戶帳號資料模型（暱稱＋雜湊密碼辨識，同暱稱可並存不同密碼，支援徹底刪除帳號）"""
 
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, Optional, Tuple
 from werkzeug.security import check_password_hash, generate_password_hash
 from models.db import get_db_connection, get_placeholder, is_postgres
 
+TW_TZ = timezone(timedelta(hours=8))
+
 
 def _today_str() -> str:
-    return datetime.now().strftime("%Y-%m-%d")
+    return datetime.now(TW_TZ).strftime("%Y-%m-%d")
 
 
 def _serialize_user(row) -> Dict[str, Any]:
@@ -67,7 +69,7 @@ def find_or_create_user(nickname: str, password: str) -> Tuple[Dict[str, Any], b
 
     # 無完全吻合之 (暱稱, 密碼) → 建立全新使用者
     pwd_hash = generate_password_hash(clean_pwd)
-    now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    now_str = datetime.now(TW_TZ).strftime("%Y-%m-%d %H:%M:%S")
 
     if is_postgres():
         cur.execute(
