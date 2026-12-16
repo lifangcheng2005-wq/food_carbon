@@ -1,8 +1,10 @@
 """三餐碳排計算、每日建議與個人儀表板狀態 RESTful API Blueprint（多用戶嚴格隔離）"""
 
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from flask import Blueprint, jsonify, request
 from extensions import socketio
+
+TW_TZ = timezone(timedelta(hours=8))
 from models.chat_model import get_nosql_mode, list_chat_messages
 from models.meal_model import (
     add_rescue_checkin,
@@ -50,7 +52,7 @@ def api_get_state():
     author_id = f"user_{user_id}"
     logs = list_meal_logs(user_id)
 
-    today_str = datetime.now().strftime("%Y-%m-%d")
+    today_str = datetime.now(TW_TZ).strftime("%Y-%m-%d")
     today_reports = [
         m for m in list_chat_messages(limit=100)
         if m.get("author_id") == author_id and str(m.get("created_at", "")).startswith(today_str)
@@ -123,7 +125,7 @@ def api_calculate_carbon():
     meal_type = str(payload.get("mealType", "午餐")).strip() or "午餐"
     record_time = str(payload.get("datetime", "")).strip()
     if not record_time:
-        record_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        record_time = datetime.now(TW_TZ).strftime("%Y-%m-%d %H:%M:%S")
 
     total_co2e, details, suggestions = calculate_meal_items(items)
     if not details:

@@ -1,15 +1,17 @@
 """惜食據點服務（全沙鹿區真實 7-11／全家座標＋即時優惠時段判斷＋Google Maps 精準地址導航）"""
 
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 import json
 from typing import Any, Dict, List
 from urllib.parse import quote
 from config import DATA_DIR
 
+TW_TZ = timezone(timedelta(hours=8))
+
 
 def is_discount_active(spot_type: str, now: datetime | None = None) -> Dict[str, Any]:
-    """依目前台灣時間判斷 7-11 i珍食 / 全家友善食光是否正處於折扣時段"""
-    current = now or datetime.now()
+    """依目前台灣時間（UTC+8）判斷 7-11 i珍食 / 全家友善食光是否正處於折扣時段"""
+    current = now or datetime.now(TW_TZ)
     hour = current.hour
 
     if spot_type == "i珍食":
@@ -42,7 +44,7 @@ def load_spots(spot_type: str = "全部", area: str = "全部") -> List[Dict[str
         spots = [s for s in spots if s.get("area") == area]
 
     enriched: List[Dict[str, Any]] = []
-    now = datetime.now()
+    now = datetime.now(TW_TZ)
     for spot in spots:
         item = dict(spot)
         status = is_discount_active(item.get("type", ""), now)

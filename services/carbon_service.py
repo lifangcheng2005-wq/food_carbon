@@ -1,11 +1,12 @@
 """食材碳排計算、SDG 13 氣候等效換算、SDG 3 均衡度、循環種樹成長與每日建議服務"""
 
 from collections import defaultdict
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import json
 from typing import Any, Dict, List, Tuple
 from config import Config, DATA_DIR
 
+TW_TZ = timezone(timedelta(hours=8))
 CATEGORIES = ["肉類", "主食", "蔬果", "乳製品", "豆蛋類"]
 POINTS_PER_TREE = 100
 
@@ -53,7 +54,7 @@ def get_daily_tip(raw_index=None) -> Dict[str, Any]:
     if raw_index is not None and str(raw_index).isdigit():
         idx = int(raw_index) % len(DAILY_TIPS)
     else:
-        day_of_year = datetime.now().timetuple().tm_yday
+        day_of_year = datetime.now(TW_TZ).timetuple().tm_yday
         idx = day_of_year % len(DAILY_TIPS)
     return {"index": idx, "total": len(DAILY_TIPS), "tip": DAILY_TIPS[idx]}
 
@@ -153,12 +154,12 @@ def build_forest_progress(
                 "done": rescued_today,
             },
             {
-                "label": "記錄一餐低碳飲食（≤ 0.8 kg）",
-                "reward": "+15（中/高碳 +0）",
+                "label": "低碳餐（≤ 0.8 kg）",
+                "reward": "+15",
                 "done": today_low_carbon_count > 0,
             },
             {
-                "label": "回報超商即期品庫存情報",
+                "label": "回報即期品情報",
                 "reward": "+10",
                 "done": today_report_count > 0,
             },
@@ -174,7 +175,7 @@ def build_dashboard_analytics(
     today_report_count: int = 0,
 ) -> Dict[str, Any]:
     """彙整 SDG 2 / 3 / 12 / 13 視覺化統計資料與 7 日碳排趨勢"""
-    today_str = datetime.now().strftime("%Y-%m-%d")
+    today_str = datetime.now(TW_TZ).strftime("%Y-%m-%d")
     daily_totals: Dict[str, float] = defaultdict(float)
     category_totals: Dict[str, float] = {cat: 0.0 for cat in CATEGORIES}
     today_categories = set()
@@ -204,7 +205,7 @@ def build_dashboard_analytics(
     trend_labels: List[str] = []
     trend_values: List[float] = []
     for offset in range(6, -1, -1):
-        day = (datetime.now() - timedelta(days=offset)).strftime("%Y-%m-%d")
+        day = (datetime.now(TW_TZ) - timedelta(days=offset)).strftime("%Y-%m-%d")
         trend_labels.append(day[5:])
         trend_values.append(round(daily_totals.get(day, 0.0), 3))
 

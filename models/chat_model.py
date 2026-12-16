@@ -1,11 +1,13 @@
 """NoSQL 即期品即時情報板資料模型（MongoDB 優先，自動降級 jsonDB；支援本人刪除與現場庫存狀態更新）"""
 
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 import json
 from threading import Lock
 from typing import Any, Dict, List, Optional, Tuple
 import uuid
 from config import Config
+
+TW_TZ = timezone(timedelta(hours=8))
 
 try:
     from pymongo import MongoClient
@@ -125,7 +127,7 @@ def add_chat_message(
         "message": clean_msg,
         "confirm_count": 0,
         "sold_out": clean_stock == "已售完",
-        "created_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "created_at": datetime.now(TW_TZ).strftime("%Y-%m-%d %H:%M:%S"),
     }
 
     collection = _get_mongo_collection()

@@ -172,11 +172,12 @@ window.EcoCharts = (() => {
     }
 
     const hintEl = document.getElementById("kpiBudgetHint");
+    const historyTotal = Number(analytics.historyTotalCo2e || 0);
     if (hintEl) {
       if (todayCo2 > budget) {
-        hintEl.textContent = `已超出今日目標 ${(todayCo2 - budget).toFixed(2)} kg`;
+        hintEl.textContent = `超標 ${(todayCo2 - budget).toFixed(2)} kg · 歷史總計 ${historyTotal.toFixed(2)} kg`;
       } else {
-        hintEl.textContent = `距今日目標尚餘 ${(budget - todayCo2).toFixed(2)} kg CO₂e`;
+        hintEl.textContent = `尚餘 ${(budget - todayCo2).toFixed(2)} kg · 歷史總計 ${historyTotal.toFixed(2)} kg`;
       }
     }
 
