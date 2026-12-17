@@ -1,4 +1,4 @@
-"""食物碳足跡與剩食地圖｜Flask MVC + 多用戶隔離 + WebSocket + AI RAG 主程式入口"""
+"""碳尋食光：惜食減碳筆記｜Flask MVC + 多用戶隔離 + WebSocket + AI RAG 主程式入口"""
 
 from flask import Flask
 from config import Config
